@@ -1,0 +1,329 @@
+{
+  "name": "zovo-laravel-composer-viewer",
+  "displayName": "Laravel & Composer Viewer",
+  "description": "Inspect composer.json, composer.lock, phpunit.xml, pint.json and phpstan.neon offline in VS Code: package matrix, PSR-4 autoloads, scripts and security hygiene audit.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/laravel-composer-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/laravel-composer-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/laravel-composer-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "laravel",
+    "composer",
+    "php",
+    "phpunit",
+    "phpstan",
+    "pint",
+    "autoload",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-composerview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-composerview.viewer",
+        "displayName": "Laravel & Composer Viewer",
+        "selector": [
+          {
+            "filenamePattern": "composer.json"
+          },
+          {
+            "filenamePattern": "composer.lock"
+          },
+          {
+            "filenamePattern": "phpunit.xml"
+          },
+          {
+            "filenamePattern": "phpunit.xml.dist"
+          },
+          {
+            "filenamePattern": "pint.json"
+          },
+          {
+            "filenamePattern": "phpstan.neon"
+          },
+          {
+            "filenamePattern": "phpstan.neon.dist"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoComposerview.openWith",
+        "title": "Open in Laravel & Composer Viewer",
+        "category": "Laravel & Composer Viewer",
+        "icon": "$(package)"
+      },
+      {
+        "command": "zovoComposerview.openSample",
+        "title": "Open the Sample Composer File",
+        "category": "Laravel & Composer Viewer"
+      },
+      {
+        "command": "zovoComposerview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Laravel & Composer Viewer"
+      },
+      {
+        "command": "zovoComposerview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Laravel & Composer Viewer"
+      },
+      {
+        "command": "zovoComposerview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Laravel & Composer Viewer"
+      },
+      {
+        "command": "zovoComposerview.auditComposerConfig",
+        "title": "Audit Laravel & Composer security (Pro, 1 free try)",
+        "category": "Laravel & Composer Viewer"
+      },
+      {
+        "command": "zovoComposerview.diffComposerConfigs",
+        "title": "Compare two Composer configs (Pro, 1 free try)",
+        "category": "Laravel & Composer Viewer"
+      },
+      {
+        "command": "zovoComposerview.exportComposerInventory",
+        "title": "Export Composer config inventory (Pro, 1 free try)",
+        "category": "Laravel & Composer Viewer"
+      },
+      {
+        "command": "zovoComposerview.zovoPro.auditComposerConfig",
+        "title": "Zovo Pro: Audit Laravel & Composer security"
+      },
+      {
+        "command": "zovoComposerview.zovoPro.diffComposerConfigs",
+        "title": "Zovo Pro: Compare two Composer configs"
+      },
+      {
+        "command": "zovoComposerview.zovoPro.exportComposerInventory",
+        "title": "Zovo Pro: Export Composer config inventory"
+      },
+      {
+        "command": "zovoComposerview.zovoTitle.auditComposerConfig",
+        "title": "Zovo Pro: Audit Laravel & Composer security"
+      },
+      {
+        "command": "zovoComposerview.zovoTitle.diffComposerConfigs",
+        "title": "Zovo Pro: Compare two Composer configs"
+      },
+      {
+        "command": "zovoComposerview.zovoTitle.exportComposerInventory",
+        "title": "Zovo Pro: Export Composer config inventory"
+      },
+      {
+        "command": "zovoComposerview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoComposerview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoComposerview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoComposerview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoComposerview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoComposerview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoComposerview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoComposerview.zovoTitle.auditComposerConfig",
+          "when": "activeCustomEditorId == 'zovo-composerview.viewer' && config.zovoComposerview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoComposerview.zovoTitle.diffComposerConfigs",
+          "when": "activeCustomEditorId == 'zovo-composerview.viewer' && config.zovoComposerview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoComposerview.zovoTitle.exportComposerInventory",
+          "when": "activeCustomEditorId == 'zovo-composerview.viewer' && config.zovoComposerview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoComposerview.openWith",
+          "when": "resourceFilename =~ /^(composer\\.(json|lock)|phpunit\\.xml(\\.dist)?|pint\\.json|phpstan\\.neon(\\.dist)?)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoComposerview.zovoPro.auditComposerConfig",
+          "when": "resourceFilename =~ /^(composer\\.(json|lock)|phpunit\\.xml(\\.dist)?|pint\\.json|phpstan\\.neon(\\.dist)?)$/i && !explorerResourceIsFolder && config.zovoComposerview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoComposerview.zovoPro.diffComposerConfigs",
+          "when": "resourceFilename =~ /^(composer\\.(json|lock)|phpunit\\.xml(\\.dist)?|pint\\.json|phpstan\\.neon(\\.dist)?)$/i && !explorerResourceIsFolder && config.zovoComposerview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoComposerview.zovoPro.exportComposerInventory",
+          "when": "resourceFilename =~ /^(composer\\.(json|lock)|phpunit\\.xml(\\.dist)?|pint\\.json|phpstan\\.neon(\\.dist)?)$/i && !explorerResourceIsFolder && config.zovoComposerview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoComposerview.auditComposerConfig",
+          "when": "config.zovoComposerview.showProTools"
+        },
+        {
+          "command": "zovoComposerview.diffComposerConfigs",
+          "when": "config.zovoComposerview.showProTools"
+        },
+        {
+          "command": "zovoComposerview.exportComposerInventory",
+          "when": "config.zovoComposerview.showProTools"
+        },
+        {
+          "command": "zovoComposerview.zovoPro.auditComposerConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoComposerview.zovoPro.diffComposerConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoComposerview.zovoPro.exportComposerInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoComposerview.zovoTitle.auditComposerConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoComposerview.zovoTitle.diffComposerConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoComposerview.zovoTitle.exportComposerInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Laravel & Composer Viewer",
+      "properties": {
+        "zovoComposerview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Composer and Laravel config files up to this size open in Laravel & Composer Viewer."
+        },
+        "zovoComposerview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed packages, autoload rules, scripts and checks shown on one page."
+        },
+        "zovoComposerview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoComposerview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Composer or Laravel config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoComposerview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.composerview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoComposerview.start",
+        "title": "Get started with Laravel & Composer Viewer",
+        "description": "Inspect composer.json, composer.lock, phpunit.xml, pint.json and phpstan.neon offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Composer or Laravel config file",
+            "description": "Click any composer.json, composer.lock, phpunit.xml, pint.json or phpstan.neon file in the Explorer, or run Open in Laravel & Composer Viewer.\n[Open the sample Composer file](command:zovoComposerview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A composer.json file open in the viewer showing packages, PSR-4 autoloads, scripts and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoComposerview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
